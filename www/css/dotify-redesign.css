@@ -1,0 +1,1097 @@
+/* Dotify UI Redesign Layer for NexoryIos (Capacitor www/) */
+
+@font-face {
+  font-family: 'Medeo Sans';
+  src: url('../assets/dotify/fonts/MedeoSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Medeo Sans';
+  src: url('../assets/dotify/fonts/MedeoSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Medeo Sans';
+  src: url('../assets/dotify/fonts/MedeoSans-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Medeo Sans';
+  src: url('../assets/dotify/fonts/MedeoSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Medeo Mono';
+  src: url('../assets/dotify/fonts/MedeoMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Medeo Mono';
+  src: url('../assets/dotify/fonts/MedeoMono-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Medeo Pixel';
+  src: url('../assets/dotify/fonts/MedeoPixel-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SolarIconsLinear';
+  src: url('../assets/dotify/fonts/SolarIconsLinear.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'SolarIconsBold';
+  src: url('../assets/dotify/fonts/SolarIconsBold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --dotify-font: 'Medeo Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --dotify-pixel: 'Medeo Pixel', 'Medeo Mono', monospace;
+  --dotify-mono: 'Medeo Mono', monospace;
+  --dotify-font-scale: 1;
+  --dotify-glass-blur: 28px;
+  --dotify-glass-alpha: 0.72;
+  --dotify-dock-bg: rgba(18, 18, 22, var(--dotify-glass-alpha));
+}
+
+body {
+  font-family: var(--dotify-font);
+  font-size: calc(15px * var(--dotify-font-scale));
+}
+
+.wave-mood-inline__value,
+.mini-artist,
+.home-stats-line {
+  font-family: var(--dotify-pixel) !important;
+}
+.screen-title,
+.section-title--pixel,
+.home-plaque__title,
+.brand-pixel {
+  font-family: var(--dotify-font) !important;
+  font-weight: 700 !important;
+}
+
+/* AMOLED / Dotify clean black surface */
+body[data-dotify-theme='amoled'],
+body[data-dotify-theme='amoled'] #app-bg {
+  background: #000000 !important;
+}
+body[data-dotify-theme='amoled'] #app-orbs {
+  opacity: 0.12 !important;
+}
+body[data-dotify-theme='track'] #app-bg {
+  background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.24), #080510 65%) !important;
+}
+body[data-dotify-theme='graphite'],
+body[data-dotify-theme='graphite'] #app-bg {
+  background: #141417 !important;
+}
+body[data-dotify-theme='midnight'],
+body[data-dotify-theme='midnight'] #app-bg {
+  background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.18), #040914 68%) !important;
+}
+
+/* Bottom padding across all screens so content never goes under dock */
+.screen {
+  padding-bottom: 160px !important;
+}
+
+/* Monochrome Library (remove red favorites card & duplicate import row) */
+[data-screen='library'] #btn-import-open {
+  display: none !important;
+}
+[data-screen='library'] #btn-open-likes {
+  background: #111111 !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: none !important;
+  border-radius: 18px !important;
+}
+[data-screen='library'] .favorites-card__icon {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+[data-screen='library'] #library-playlists .empty-hint,
+[data-screen='library'] #library-playlists .empty-state {
+  display: none !important;
+}
+.dotify-lib-controls {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.dotify-lib-ctrl-btn {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #111111;
+  color: #e2e8f0;
+  font-family: var(--dotify-font);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Settings Navigation List + Sub-views */
+.dotify-settings-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dotify-nav-row {
+  height: 54px;
+  width: 100%;
+  border-radius: 18px;
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  text-align: left;
+}
+.dotify-nav-row__icon {
+  color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+}
+.dotify-nav-row__label {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+}
+.dotify-nav-row__chev {
+  color: rgba(255, 255, 255, 0.42);
+  display: flex;
+}
+.dotify-sub-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.dotify-back-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.dotify-sub-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* iOS Capsule Sliders (28px height, 14px radius, white fill) */
+.dotify-capsule-slider {
+  position: relative;
+  height: 28px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  margin-bottom: 10px;
+  touch-action: none;
+  cursor: pointer;
+}
+.dotify-capsule-slider__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.dotify-capsule-slider__label,
+.dotify-capsule-slider__val {
+  position: relative;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  mix-blend-mode: difference;
+}
+
+/* Custom iOS Rounded Switch (48x28px) */
+.dotify-switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.dotify-switch {
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+.dotify-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.dotify-switch-input:checked + .dotify-switch {
+  background: #ffffff;
+}
+.dotify-switch-input:checked + .dotify-switch::after {
+  transform: translateX(20px);
+  background: #0a0a0e;
+}
+.dotify-seek-prev--pixel {
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.28) 0 6px, transparent 6px 9px);
+}
+.dotify-seek-prev--pixel i {
+  background: repeating-linear-gradient(90deg, #ffffff 0 6px, transparent 6px 9px);
+}
+body.theme-light .dotify-nav-row,
+body.theme-light .dotify-back-btn {
+  background: #ffffff !important;
+  color: #111111 !important;
+  border-color: rgba(17, 17, 17, 0.1) !important;
+}
+body.theme-light .dotify-nav-row__icon,
+body.theme-light .dotify-nav-row__chev,
+body.theme-light .dotify-sub-title {
+  color: #111111 !important;
+}
+body[data-dotify-theme='light'],
+body.theme-light {
+  --bg: #f5f5f7 !important;
+  --card: #ffffff !important;
+  --text: #111111 !important;
+  --text-dim: #4b5563 !important;
+  --text-muted: #6b7280 !important;
+  --border: rgba(15, 23, 42, 0.1) !important;
+  --wave-played: #111111 !important;
+  --wave-unplayed: rgba(17, 17, 17, 0.2) !important;
+  --dotify-dock-bg: rgba(255, 255, 255, var(--dotify-glass-alpha));
+  background: #f5f5f7 !important;
+  color: #111111 !important;
+}
+body.theme-light #app-bg {
+  background: #f5f5f7 !important;
+}
+body.theme-light #app-orbs {
+  opacity: 0.08 !important;
+}
+body.theme-light .screen,
+body.theme-light .screen-title,
+body.theme-light .wave-row__title-btn,
+body.theme-light .search-hero__title,
+body.theme-light .settings-label,
+body.theme-light .toggle-row__label,
+body.theme-light .service-row__name,
+body.theme-light .favorites-card__title,
+body.theme-light .import-row__title,
+body.theme-light .mini-title {
+  color: #111111 !important;
+}
+body.theme-light .wave-mood-inline__value,
+body.theme-light .mini-artist,
+body.theme-light .toggle-row__hint,
+body.theme-light .service-row__state {
+  color: #52525b !important;
+}
+body.theme-light .search-shell,
+body.theme-light .import-row,
+body.theme-light .favorites-card,
+body.theme-light .service-row,
+body.theme-light .toggle-row,
+body.theme-light .settings-switch,
+body.theme-light .dotify-schema-card,
+body.theme-light .dotify-seek-card,
+body.theme-light .dotify-chip,
+body.theme-light .dotify-lib-tab,
+body.theme-light .dotify-lib-ctrl-btn {
+  background: #ffffff !important;
+  border-color: rgba(17, 17, 17, 0.1) !important;
+  color: #111111 !important;
+}
+body.theme-light .dotify-chip.is-active,
+body.theme-light .dotify-lib-tab.is-active,
+body.theme-light .dotify-seek-card.is-active {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #111111 !important;
+}
+body.theme-light #mini-player,
+body.theme-light #tab-bar {
+  border-color: rgba(17, 17, 17, 0.12) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12) !important;
+}
+body.theme-light #tab-bar .tab {
+  color: rgba(17, 17, 17, 0.48) !important;
+}
+body.theme-light #tab-bar .tab.tab--active {
+  color: #111111 !important;
+}
+body.theme-light #tab-bar .tab.tab--active[data-tab='home'] svg path:first-child {
+  fill: #111111 !important;
+  stroke: #111111 !important;
+}
+body.theme-light #tab-bar .tab.tab--active[data-tab='home'] svg path:last-child {
+  stroke: #ffffff !important;
+}
+body.theme-light #mini-player #mini-play,
+body.theme-light #mini-player #dotify-mini-add,
+body.theme-light #mini-player #mini-play svg,
+body.theme-light #mini-player #dotify-mini-add svg {
+  color: #111111 !important;
+  fill: #111111 !important;
+}
+body.theme-light .dotify-mini-progress {
+  background: rgba(17, 17, 17, 0.12) !important;
+}
+body.theme-light .dotify-mini-progress__fill {
+  background: #111111 !important;
+}
+
+/* Safe Area & Status Bar Scrim for Library, Search, Settings */
+.screen[data-screen='library'],
+.screen[data-screen='settings'],
+.screen[data-screen='search'] {
+  padding-top: calc(env(safe-area-inset-top, 20px) + 14px) !important;
+}
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(env(safe-area-inset-top, 20px) + 12px);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78), transparent);
+  pointer-events: none;
+  z-index: 55;
+}
+body.theme-light::after {
+  background: linear-gradient(to bottom, rgba(245, 245, 247, 0.92), transparent);
+}
+
+/* Global tactile press feedback & clean AMOLED surfaces */
+button,
+.tab,
+.home-plaque,
+.service-row,
+.dotify-schema-card,
+.dotify-chip,
+.dotify-fp-pill,
+.dotify-lib-tab,
+.dotify-lib-ctrl-btn {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease !important;
+}
+button:active,
+.tab:active,
+.home-plaque:active,
+.service-row:active,
+.dotify-schema-card:active,
+.dotify-chip:active,
+.dotify-fp-pill:active,
+.dotify-lib-tab:active,
+.dotify-lib-ctrl-btn:active {
+  transform: scale(0.93) !important;
+}
+
+/* Home plaques & section polish */
+.home-plaques {
+  gap: 10px !important;
+}
+.home-plaque {
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 10px 12px !important;
+}
+.home-plaque__title {
+  font-size: 13.5px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-plaque__count {
+  font-family: var(--dotify-pixel) !important;
+  font-size: 11px !important;
+  opacity: 0.72;
+}
+
+/* Search, Library & Settings full Dotify polish */
+.search-shell,
+.import-row,
+.favorites-card,
+.service-row,
+.settings-group--server,
+.toggle-row {
+  border-radius: 20px !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+}
+body[data-dotify-theme='amoled'] .search-shell,
+body[data-dotify-theme='amoled'] .import-row,
+body[data-dotify-theme='amoled'] .service-row,
+body[data-dotify-theme='amoled'] .toggle-row,
+body[data-dotify-theme='amoled'] .settings-switch {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Top bar: pure clean white mark like Dotify */
+#top-bar {
+  padding-top: calc(env(safe-area-inset-top, 12px) + 4px);
+  background: transparent !important;
+  border: none !important;
+}
+#top-bar .brand-mark {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 8px;
+}
+#top-bar .brand-pixel {
+  display: none !important;
+}
+
+/* Home screen: clean 1:1 Dotify layout */
+.section--home-plaques,
+#home-stats-board {
+  display: none !important;
+}
+.home-wave-shell {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.dotify-wave-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 0 18px;
+}
+.dotify-wave-canvas-wrap {
+  width: 100%;
+  height: 255px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+  cursor: pointer;
+  touch-action: pan-y;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dotify-wave-canvas-wrap.is-bouncing {
+  transform: scale(0.95);
+}
+#dotify-wave-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.wave-row__main {
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px;
+}
+.wave-row__play {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: #050508 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.wave-row__play svg {
+  color: #050508 !important;
+  fill: #050508 !important;
+}
+.wave-row__title-btn {
+  font-family: var(--dotify-font) !important;
+  font-size: calc(30px * var(--dotify-font-scale)) !important;
+  font-weight: 700 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.025em;
+  text-align: left !important;
+  color: #ffffff !important;
+}
+.wave-row__lines {
+  display: none !important;
+}
+.wave-mood-inline {
+  margin-top: 4px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  width: fit-content !important;
+}
+.wave-mood-inline__icon,
+.wave-mood-inline__label,
+.wave-mood-inline__chev {
+  display: none !important;
+}
+.wave-mood-inline__value {
+  font-size: 16px !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Home horizontal cards: large halftone covers */
+.section--home-sc .section-title--pixel {
+  display: none !important;
+}
+#home-popular-scroll,
+#home-mixes-scroll {
+  gap: 14px !important;
+}
+#home-popular-scroll > *,
+#home-mixes-scroll > * {
+  width: 154px !important;
+  min-width: 154px !important;
+}
+#home-popular-scroll > * > *:first-child,
+#home-mixes-scroll > * > *:first-child {
+  position: relative !important;
+  overflow: hidden !important;
+  width: 154px !important;
+  height: 154px !important;
+  border-radius: 16px !important;
+}
+#home-popular-scroll > * > *:first-child::after,
+#home-mixes-scroll > * > *:first-child::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.62) 1.6px, transparent 1.6px);
+  background-size: 5px 5px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Two separate floating glass pills at the bottom */
+#mini-player {
+  position: fixed !important;
+  left: 14px !important;
+  right: 14px !important;
+  width: auto !important;
+  max-width: 440px !important;
+  margin: 0 auto !important;
+  transform: none !important;
+  animation: none !important;
+  bottom: calc(env(safe-area-inset-bottom, 10px) + 74px) !important;
+  border-radius: 22px !important;
+  background: var(--dotify-dock-bg) !important;
+  backdrop-filter: blur(var(--dotify-glass-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--dotify-glass-blur)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52) !important;
+  overflow: hidden;
+  padding: 8px 12px 10px !important;
+  z-index: 60 !important;
+}
+#mini-player[data-mini-style='standard'] {
+  left: 0 !important;
+  right: 0 !important;
+  max-width: none !important;
+  border-radius: 18px 18px 0 0 !important;
+  bottom: calc(env(safe-area-inset-bottom, 10px) + 66px) !important;
+}
+#mini-player[data-mini-style='minimal'] {
+  max-width: 300px !important;
+  padding: 5px 12px 7px !important;
+  border-radius: 999px !important;
+}
+#mini-player[data-mini-style='minimal'] .mini-cover-wrap,
+#mini-player[data-mini-style='minimal'] .mini-artist,
+#mini-player[data-mini-style='minimal'] #dotify-mini-add {
+  display: none !important;
+}
+#mini-player[data-mini-style='minimal'] .mini-title {
+  font-size: 13px !important;
+}
+#mini-player .mini-cover-wrap {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+#mini-player #mini-prev,
+#mini-player #mini-next {
+  display: none !important;
+}
+#mini-player .mini-controls {
+  gap: 6px !important;
+}
+#mini-player #dotify-mini-add,
+#mini-player #mini-play {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+#mini-player #mini-play svg,
+#mini-player #dotify-mini-add svg {
+  color: #ffffff !important;
+}
+#mini-player #mini-play svg {
+  fill: #ffffff !important;
+}
+
+/* Toast notifications above two-tier dock */
+#toast {
+  bottom: calc(env(safe-area-inset-bottom, 10px) + 156px) !important;
+  z-index: 95 !important;
+}
+
+/* Seek bar styles & visual previews */
+.dotify-seek-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.dotify-seek-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+.dotify-seek-card.is-active {
+  border-color: #ffffff;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+.dotify-seek-prev {
+  display: block;
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  position: relative;
+  overflow: hidden;
+}
+.dotify-seek-prev i {
+  display: block;
+  width: 58%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 6px;
+}
+.dotify-seek-prev--thin { height: 3px; margin: 4px 0; }
+.dotify-seek-prev--smooth i { background: linear-gradient(90deg, rgba(255,255,255,0.4), #ffffff); }
+.dotify-seek-prev--wavy { background: repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0 4px, transparent 4px 7px); }
+.dotify-seek-prev--shimmer i { background: linear-gradient(90deg, #c084fc, #ffffff, #38bdf8); }
+.dotify-seek-prev--wave { height: 14px; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.2) 0 3px, transparent 3px 6px); }
+.dotify-seek-prev--live i { background: linear-gradient(90deg, #ffffff, #e879f9); }
+
+body[data-seek-style='thin'] #waveform { height: 4px !important; opacity: 0.7; }
+body[data-seek-style='smooth'] #waveform { border-radius: 999px; filter: blur(0.4px); }
+body[data-seek-style='shimmer'] #waveform { filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.55)); }
+body[data-seek-style='live'] #waveform { animation: dotifyPulseBg 2.4s ease-in-out infinite alternate; }
+.dotify-wave-chars {
+  margin-bottom: 12px;
+  justify-content: center;
+}
+.dotify-mini-progress {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2.5px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.dotify-mini-progress__fill {
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  transition: width 0.25s linear;
+}
+.mini-title {
+  font-family: var(--dotify-font) !important;
+  font-weight: 700 !important;
+}
+
+#tab-bar {
+  position: fixed !important;
+  left: 14px !important;
+  right: 14px !important;
+  width: auto !important;
+  max-width: 440px !important;
+  margin: 0 auto !important;
+  transform: none !important;
+  bottom: calc(env(safe-area-inset-bottom, 10px) + 6px) !important;
+  height: 58px !important;
+  border-radius: 999px !important;
+  background: var(--dotify-dock-bg) !important;
+  backdrop-filter: blur(var(--dotify-glass-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--dotify-glass-blur)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+  padding: 0 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-around !important;
+  z-index: 61 !important;
+}
+body.wave-mood-sheet-open #tab-bar {
+  transform: translateY(20px) scale(0.96) !important;
+}
+#tab-bar .tab {
+  flex: 1;
+  height: 44px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.48) !important;
+}
+#tab-bar .tab span {
+  display: none !important;
+}
+#tab-bar .tab.tab--active {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+#tab-bar .tab.tab--active[data-tab='home'] svg path:first-child {
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+#tab-bar .tab.tab--active[data-tab='home'] svg path:last-child {
+  stroke: #0a0a0e !important;
+}
+
+/* Library large tabs & filter bar */
+.dotify-lib-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+.dotify-lib-tab {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-family: var(--dotify-font);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dotify-lib-tab.is-active {
+  background: #ffffff;
+  color: #050508;
+  border-color: #ffffff;
+}
+
+/* Radial orbit around figure.png in Import Flow */
+.dotify-orbit {
+  position: relative;
+  width: 248px;
+  height: 248px;
+  margin: 8px auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dotify-orbit__ring {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  animation: dotifySpinSlow 28s linear infinite;
+}
+.dotify-orbit__center {
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  border-radius: 50%;
+  z-index: 2;
+}
+.dotify-orbit__node {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(18, 18, 24, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.dotify-orbit__node img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+.dotify-orbit__node--n { transform: translate(0, -95px); }
+.dotify-orbit__node--e { transform: translate(95px, 0); }
+.dotify-orbit__node--s { transform: translate(0, 95px); }
+.dotify-orbit__node--w { transform: translate(-95px, 0); }
+
+@keyframes dotifySpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Library filter/sort controls, inline import orbit, and empty duck state */
+.dotify-lib-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.dotify-lib-ctrl-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  font-family: var(--dotify-font);
+  font-size: 13px;
+  font-weight: 600;
+}
+.dotify-lib-import-panel {
+  border-radius: 24px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  text-align: center;
+  margin-bottom: 14px;
+}
+.dotify-empty-duck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 16px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  margin-bottom: 14px;
+}
+.dotify-empty-duck__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 8px 0 4px;
+}
+.dotify-empty-duck__sub {
+  font-family: var(--dotify-pixel);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0;
+}
+
+/* Full Player modes & pills */
+#full-player[data-fp-mode='large'] .full-cover-wrap {
+  width: calc(100% + 36px) !important;
+  max-width: none !important;
+  border-radius: 0 !important;
+  margin: -16px -18px 8px !important;
+  mask-image: linear-gradient(to bottom, #000 54%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 54%, transparent 100%);
+}
+#full-player[data-fp-mode='large'] .full-cover-art {
+  height: 44vh !important;
+  border-radius: 0 !important;
+}
+#full-player[data-fp-mode='vinyl'] .full-cover-art {
+  border-radius: 50% !important;
+  border: 12px solid #0b0b10;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14), 0 18px 40px rgba(0, 0, 0, 0.65);
+  animation: dotifySpinSlow 10s linear infinite;
+  animation-play-state: paused;
+}
+#full-player[data-fp-mode='vinyl'].is-playing .full-cover-art {
+  animation-play-state: running;
+}
+#full-player[data-fp-bg='dim'] .full-player__bg-layer {
+  filter: brightness(0.32) !important;
+}
+#full-player[data-fp-bg='blur'] .full-player__bg-layer {
+  filter: blur(36px) saturate(1.4) brightness(0.55) !important;
+}
+#full-player[data-fp-bg='animated'] .full-player__ambient {
+  animation: dotifyPulseBg 5s ease-in-out infinite alternate;
+}
+@keyframes dotifyPulseBg {
+  from { opacity: 0.45; transform: scale(1); }
+  to { opacity: 0.95; transform: scale(1.12); }
+}
+
+.dotify-fp-next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 10px 0 8px;
+}
+.dotify-fp-next strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+.dotify-fp-pills {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+.dotify-fp-pill {
+  flex: 1;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dotify-fp-drawer {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(12, 12, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.dotify-fp-drawer__title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  margin: 0 0 6px;
+}
+.dotify-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.dotify-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.dotify-chip.is-active {
+  background: #ffffff;
+  color: #050508;
+  border-color: #ffffff;
+}
+
+/* Settings Customization mini-schematics & sliders */
+.dotify-theme-schematics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.dotify-schema-card {
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  text-align: left;
+  color: #f8fafc;
+}
+.dotify-schema-card.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 1px #ffffff;
+}
+.dotify-schema-preview {
+  height: 46px;
+  border-radius: 10px;
+  padding: 6px;
+  margin-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.dotify-schema-bar {
+  height: 8px;
+  width: 60%;
+  border-radius: 4px;
+}
+.dotify-schema-pill {
+  height: 12px;
+  width: 100%;
+  border-radius: 999px;
+}
+.dotify-range-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0;
+}
+.dotify-range-row input[type='range'] {
+  flex: 1;
+  accent-color: #ffffff;
+}
